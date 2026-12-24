@@ -3,57 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>صيدلية زاهر — حمّل التطبيق</title>
+<title>صيدلية زاهر — تطبيق الصيدلية في جيبك</title>
+<meta name="description" content="اطلب دواك من صيدلية زاهر، ارفع الروشتة، تابع التوصيل، وافتكر دواك المزمن — تطبيق أندرويد مجاني.">
 <style>
-  :root { --teal:#1F8A70; --ink:#1B2A26; --cream:#FAF7F1; --coral:#E4572D; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: "Segoe UI", Tahoma, sans-serif; background: var(--cream); color: var(--ink); }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 28px 20px 48px; text-align: center; }
-  .badge { display:inline-block; background:#E8F4EF; color:var(--teal); font-weight:700;
-           padding:6px 14px; border-radius:999px; font-size:13px; }
-  h1 { font-size: 26px; margin: 14px 0 6px; }
-  p.sub { color:#5C6B66; margin:0 0 22px; font-size:15px; line-height:1.7; }
-  a.dl { display:block; background:var(--coral); color:#fff; text-decoration:none; font-weight:800;
-         font-size:17px; padding:16px; border-radius:16px; box-shadow:0 8px 20px rgba(228,87,45,.28); }
-  a.dl small { display:block; font-weight:500; font-size:12px; opacity:.9; margin-top:3px; }
-  .card { background:#fff; border:1px solid #E7E1D6; border-radius:20px; padding:20px; margin-top:22px; }
-  .qr { width: 220px; height: 220px; image-rendering: pixelated; }
-  ol { text-align: right; padding-inline-start: 20px; color:#3D4B47; line-height: 2; font-size:14px; }
-  .muted { color:#7A8883; font-size:12.5px; line-height:1.8; }
-  .brand { font-weight:800; color:var(--teal); letter-spacing:.5px; }
+  :root{
+    --teal:#1F8A70; --teal-dark:#123A31; --coral:#E4572D; --cream:#FAF7F1;
+    --ink:#1B2A26; --muted:#6B7A75; --line:#E7E1D6; --mint:#E8F4EF;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  /* ---------- hero ---------- */
+  .hero{
+    background:radial-gradient(120% 120% at 80% 0%, #1F8A70 0%, #14614E 55%, #0E3A30 100%);
+    color:#fff; padding:34px 0 44px; position:relative; overflow:hidden;
+  }
+  .hero:after{
+    content:""; position:absolute; inset:auto -20% -55% -20%; height:60%;
+    background:radial-gradient(closest-side, rgba(255,255,255,.10), transparent 70%);
+  }
+  .brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:18px}
+  .brand .logo{
+    width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.14);
+    display:grid;place-items:center;font-size:20px;
+  }
+  .brand b{font-size:16px;letter-spacing:.3px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 10px;text-align:center;font-weight:800}
+  .sub{text-align:center;color:#D6E9E2;font-size:14.5px;margin:0 auto 22px;max-width:520px}
+  .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;text-decoration:none;
+    font-weight:800;font-size:16px;padding:14px 22px;border-radius:15px;
+    box-shadow:0 10px 26px rgba(228,87,45,.35);
+  }
+  .btn.ghost{background:rgba(255,255,255,.12);box-shadow:none;font-weight:600;font-size:14px;padding:12px 18px}
+  .hero-note{text-align:center;color:#BFD8CF;font-size:11.5px;margin-top:10px}
+  /* ---------- phone frames ---------- */
+  .phones{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .phone{
+    width:230px;background:#0B2B24;border-radius:30px;padding:9px;
+    box-shadow:0 18px 40px rgba(6,32,26,.35); position:relative;
+  }
+  .phone:before{
+    content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);
+    width:64px;height:5px;border-radius:4px;background:rgba(255,255,255,.25);
+  }
+  .phone img{width:100%;display:block;border-radius:22px}
+  /* animated screen cycle */
+  .cycle{position:relative;width:230px;height:409px;border-radius:22px;overflow:hidden;background:#fff}
+  .cycle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 24s infinite}
+  .cycle img:nth-child(1){animation-delay:0s}
+  .cycle img:nth-child(2){animation-delay:4s}
+  .cycle img:nth-child(3){animation-delay:8s}
+  .cycle img:nth-child(4){animation-delay:12s}
+  .cycle img:nth-child(5){animation-delay:16s}
+  .cycle img:nth-child(6){animation-delay:20s}
+  @keyframes fade{
+    0%{opacity:0} 2%{opacity:1} 14%{opacity:1} 17%{opacity:0} 100%{opacity:0}
+  }
+  /* ---------- sections ---------- */
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .feat{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+  .feat .txt h2{font-size:21px;margin:0 0 6px}
+  .feat .txt .tag{display:inline-block;background:var(--mint);color:var(--teal);font-weight:700;
+    font-size:11.5px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .feat ul{margin:8px 0 0;padding-inline-start:18px;color:#3D4B47;font-size:14px}
+  .feat li{margin-bottom:6px}
+  .shot{display:flex;justify-content:center}
+  /* ---------- install ---------- */
+  .install{background:var(--teal-dark);color:#fff;border-radius:24px;padding:26px 20px;margin:26px 0}
+  .install h2{margin:0 0 6px;font-size:21px}
+  .install p{color:#C9DED7;font-size:13.5px;margin:0 0 16px}
+  .install .grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+  .qrbox{background:#fff;border-radius:18px;padding:12px;display:inline-block}
+  .qrbox img{width:170px;height:170px;display:block}
+  ol.steps{padding-inline-start:18px;font-size:13.5px;color:#D7E8E2;margin:0}
+  ol.steps li{margin-bottom:6px}
+  footer{padding:26px 0 40px;color:var(--muted);font-size:12.5px;text-align:center}
+  .tiny{color:#8FA09A;font-size:11px}
+  @media(min-width:760px){
+    h1{font-size:38px}
+    .feat{grid-template-columns:1fr 300px}
+    .feat.rev .shot{order:-1}
+    .install .grid{grid-template-columns:1fr 220px}
+    .phone,.cycle{width:260px}
+    .cycle{height:462px}
+  }
 </style>
 </head>
 <body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo">✚</span>
+      <b>صيدلية زاهر — شيراتون المطار</b>
+    </div>
+    <h1>كل دوا الصيدلية في جيبك</h1>
+    <p class="sub">اطلب دواك، ارفع الروشتة، تابع التوصيل لحد باب البيت، وافتكر دواك المزمن —
+      كله من تطبيق واحد، والدفع كاش عند الاستلام.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/zaher-pharmacy-app/zaher-releases/releases/latest/download/saydaliyat-zaher.apk">
+        ⬇ حمّل التطبيق للأندرويد
+      </a>
+      <a class="btn ghost" href="#install">امسح الكود</a>
+    </div>
+    <div class="hero-note">مجاني — ملف APK مباشر، مش محتاج حساب ولا متجر</div>
+
+    <div class="phones">
+      <div class="phone">
+        <div class="cycle">
+          <img src="shots/home.png" alt="الشاشة الرئيسية لتطبيق صيدلية زاهر">
+          <img src="shots/pillbox.png" alt="علبة الدوا الأسبوعية">
+          <img src="shots/purchases.png" alt="مشترياتي">
+          <img src="shots/cart.png" alt="سلة الطلب وخريطة التوصيل">
+          <img src="shots/refills.png" alt="تذكيرات الدوا المزمن">
+          <img src="shots/tracking.png" alt="تتبع الطلب">
+        </div>
+      </div>
+      <div class="phone"><img src="shots/medicine.png" alt="صفحة الدوا"></div>
+    </div>
+  </div>
+</header>
+
 <div class="wrap">
-  <span class="badge">صيدلية زاهر</span>
-  <h1>تطبيق صيدلية زاهر</h1>
-  <p class="sub">اطلب دواك، ارفع الروشتة، وتابع طلبك لحد باب البيت.<br>التوصيل من 10 لـ 30 دقيقة، والدفع كاش عند الاستلام.</p>
 
-  <a class="dl" href="https://github.com/zaher-pharmacy-app/zaher-releases/releases/latest/download/saydaliyat-zaher.apk">
-    حمّل التطبيق (أندرويد)
-    <small>ملف APK — مش محتاج حساب ولا متجر</small>
-  </a>
+  <section class="feat">
+    <div class="txt">
+      <span class="tag">علبة الدوا</span>
+      <h2>افتكر دواك — زي علبة الدوا اللي في إيدك</h2>
+      <ul>
+        <li>سبع خانات على أيام الأسبوع، وكل يوم فيه جرعاته.</li>
+        <li>دوس على الجرعة لما تاخدها — باب الخانة يقفل وعلامة صح تظهر.</li>
+        <li>الجرعة اللي فاتت بتفضل ظاهرة بلون مختلف، مش بتختفي.</li>
+        <li>التطبيق بيفكّرك بس — الجرعة زي ما الصيدلي أو الروشتة قالوا.</li>
+      </ul>
+    </div>
+    <div class="shot"><div class="phone"><img src="shots/pillbox.png" alt="علبة الدوا الأسبوعية"></div></div>
+  </section>
 
-  <div class="card">
-    <div style="font-weight:700; margin-bottom:10px;">امسح الكود بالموبايل</div>
-    <img class="qr" src="qr.png" alt="QR لتحميل تطبيق صيدلية زاهر">
-    <div class="muted" style="margin-top:10px;">الكود بيفتح نفس صفحة التحميل دي.</div>
+  <section class="feat rev">
+    <div class="txt">
+      <span class="tag">مشترياتي</span>
+      <h2>نسيت اسم الدوا؟ كل اللي اشتريته محفوظ</h2>
+      <ul>
+        <li>كل دواء اشتريته من الصيدلية، بتاريخ آخر شراء وعدد المرات.</li>
+        <li>بحث بالعربي أو الإنجليزي أو المادة الفعالة.</li>
+        <li>زرار واحد يرجع الأصناف للسلة، مع تنبيه لو السعر أو التوفر اتغير.</li>
+      </ul>
+    </div>
+    <div class="shot"><div class="phone"><img src="shots/purchases.png" alt="شاشة مشترياتي"></div></div>
+  </section>
+
+  <section class="feat">
+    <div class="txt">
+      <span class="tag">تذكير التجديد</span>
+      <h2>هنفكّرك قبل ما الدوا يخلص</h2>
+      <ul>
+        <li>الاقتراح بيطلع من الأصناف اللي بتشتريها بشكل متكرر بس.</li>
+        <li>أنت اللي تحدد كل قد إيه، وتقدر تطفي التذكير في أي وقت.</li>
+        <li>الصيدلي بيشوف مين مستحق قبل أي تذكير يتبعت.</li>
+      </ul>
+    </div>
+    <div class="shot"><div class="phone"><img src="shots/refills.png" alt="تذكيرات الدوا المزمن"></div></div>
+  </section>
+
+  <section class="feat rev">
+    <div class="txt">
+      <span class="tag">التوصيل</span>
+      <h2>توصيل من 10 لـ 30 دقيقة</h2>
+      <ul>
+        <li>حدد مكانك على الخريطة أو استخدم موقعك الحالي.</li>
+        <li>الرسوم بتتحسب تلقائي من مكانك — من غير ما تختار منطقة.</li>
+        <li>تابع الطلب خطوة بخطوة لحد ما يوصل.</li>
+      </ul>
+    </div>
+    <div class="shot"><div class="phone"><img src="shots/cart.png" alt="سلة الطلب مع الخريطة"></div></div>
+  </section>
+
+  <section class="feat">
+    <div class="txt">
+      <span class="tag">للصيدلي</span>
+      <h2>لوحة إدارة كاملة</h2>
+      <ul>
+        <li>الطلبات، المخزون، والعملاء في مكان واحد.</li>
+        <li>سعر الشريط لكل صنف، وحدود مناطق التوصيل على الخريطة.</li>
+        <li>قايمة المستحقين لتذكير الدوا المزمن، ويقدر يتصل بيهم.</li>
+      </ul>
+    </div>
+    <div class="shot"><div class="phone"><img src="shots/due_refills.png" alt="شاشة المستحقين للتذكير عند الصيدلي"></div></div>
+  </section>
+
+  <div class="install" id="install">
+    <div class="grid">
+      <div>
+        <h2>حمّل التطبيق</h2>
+        <p>دوس على الزرار، أو امسح الكود من أي موبايل تاني.</p>
+        <a class="btn" href="https://github.com/zaher-pharmacy-app/zaher-releases/releases/latest/download/saydaliyat-zaher.apk">⬇ تحميل مباشر (APK)</a>
+        <ol class="steps">
+          <li>افتح اللينك من متصفح الموبايل.</li>
+          <li>اسمح بتثبيت التطبيقات من مصادر غير معروفة (لأنه مش على جوجل بلاي).</li>
+          <li>ثبّت، وسجّل برقم تليفونك.</li>
+        </ol>
+      </div>
+      <div style="text-align:center">
+        <div class="qrbox"><img src="qr.png" alt="كود QR لتحميل تطبيق صيدلية زاهر"></div>
+        <div class="tiny" style="margin-top:8px">الكود بيوصّل لنفس الصفحة دي</div>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
-    <div style="font-weight:700; margin-bottom:8px;">طريقة التحميل</div>
-    <ol>
-      <li>دوس على زرار التحميل فوق.</li>
-      <li>لو الموبايل سألك «السماح بتثبيت تطبيقات من مصادر غير معروفة» — اسمح، ده لأن التطبيق مش على جوجل بلاي.</li>
-      <li>افتح الملف وثبّته، وبعدها سجّل برقم تليفونك.</li>
-    </ol>
-    <div class="muted">لو التحميل وقف، جرّب تفتح الصفحة من متصفح كروم.</div>
-  </div>
-
-  <p class="muted" style="margin-top:24px;">
-    <span class="brand">صيدلية زاهر</span> — شيراتون المطار، القاهرة<br>
-    الدوا بيتجهّز ويراجعه الصيدلي قبل ما يطلعلك.
-  </p>
+  <footer>
+    <div><b>صيدلية زاهر</b> — مساكن مصر للتعمير، شيراتون المطار، القاهرة</div>
+    <div class="tiny">الصور من التطبيق نفسه ببيانات تجريبية للعرض.</div>
+  </footer>
 </div>
 </body>
 </html>
