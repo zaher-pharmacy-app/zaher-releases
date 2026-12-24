@@ -66,6 +66,13 @@
   @keyframes fade{
     0%{opacity:0} 2%{opacity:1} 14%{opacity:1} 17%{opacity:0} 100%{opacity:0}
   }
+  /* ---------- filmstrip ---------- */
+  .strip{background:#0E3A30;padding:18px 0;overflow:hidden;position:relative}
+  .strip .label{color:#BFD8CF;font-size:12px;text-align:center;margin-bottom:10px}
+  .strip .track{display:flex;gap:12px;width:max-content;animation:slide 38s linear infinite}
+  .strip img{height:300px;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.35);display:block}
+  @keyframes slide{from{transform:translateX(0)} to{transform:translateX(50%)}}
+  @media(prefers-reduced-motion:reduce){.strip .track{animation:none}}
   /* ---------- sections ---------- */
   section{padding:34px 0;border-top:1px solid var(--line)}
   section:first-of-type{border-top:none}
@@ -117,20 +124,25 @@
     <div class="hero-note">مجاني — ملف APK مباشر، مش محتاج حساب ولا متجر</div>
 
     <div class="phones">
-      <div class="phone">
-        <div class="cycle">
-          <img src="shots/home.png" alt="الشاشة الرئيسية لتطبيق صيدلية زاهر">
-          <img src="shots/pillbox.png" alt="علبة الدوا الأسبوعية">
-          <img src="shots/purchases.png" alt="مشترياتي">
-          <img src="shots/cart.png" alt="سلة الطلب وخريطة التوصيل">
-          <img src="shots/refills.png" alt="تذكيرات الدوا المزمن">
-          <img src="shots/tracking.png" alt="تتبع الطلب">
-        </div>
-      </div>
-      <div class="phone"><img src="shots/medicine.png" alt="صفحة الدوا"></div>
+      <div class="phone"><img src="shots/home.png" alt="الشاشة الرئيسية لتطبيق صيدلية زاهر"></div>
+      <div class="phone"><img src="shots/pillbox.png" alt="علبة الدوا الأسبوعية"></div>
     </div>
   </div>
 </header>
+
+<div class="strip">
+  <div class="label">شاشات من التطبيق — بتتحرك لوحدها</div>
+  <div class="track">
+    <img src="shots/home.png" alt="الرئيسية"><img src="shots/pillbox.png" alt="علبة الدوا">
+    <img src="shots/purchases.png" alt="مشترياتي"><img src="shots/cart.png" alt="السلة">
+    <img src="shots/refills.png" alt="التذكيرات"><img src="shots/tracking.png" alt="تتبع الطلب">
+    <img src="shots/due_refills.png" alt="لوحة الصيدلي"><img src="shots/medicine.png" alt="صفحة الدوا">
+    <img src="shots/home.png" alt="الرئيسية"><img src="shots/pillbox.png" alt="علبة الدوا">
+    <img src="shots/purchases.png" alt="مشترياتي"><img src="shots/cart.png" alt="السلة">
+    <img src="shots/refills.png" alt="التذكيرات"><img src="shots/tracking.png" alt="تتبع الطلب">
+    <img src="shots/due_refills.png" alt="لوحة الصيدلي"><img src="shots/medicine.png" alt="صفحة الدوا">
+  </div>
+</div>
 
 <div class="wrap">
 
